@@ -1,0 +1,212 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 820" width="1600" height="820">
+<title>Gesture Tracking Light system diagram</title>
+<defs>
+<marker id="head" markerWidth="12" markerHeight="10" refX="11.5" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L12 5 L0 10z" fill="#e6e7e9"/></marker>
+<marker id="headGrey" markerWidth="12" markerHeight="10" refX="11.5" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L12 5 L0 10z" fill="#8b9098"/></marker>
+<marker id="headAmber" markerWidth="12" markerHeight="10" refX="11.5" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L12 5 L0 10z" fill="#e0b25a"/></marker>
+<style>
+text{font-family:Arial,Helvetica,sans-serif;fill:#f2f3f4}
+.box{fill:#14171c;stroke:#e6e7e9;stroke-width:1.3}
+.amberbox{stroke:#e0b25a;stroke-dasharray:5 4}
+.title{font-size:16.5px;text-anchor:middle}
+.sub{font-size:12px;text-anchor:middle;fill:#a9adb5}
+.amber{fill:#e0b25a}
+.line{fill:none;stroke:#e6e7e9;stroke-width:1.3}
+.line.dash{stroke:#8b9098;stroke-dasharray:5 4}
+.line.amber{stroke:#e0b25a;stroke-dasharray:5 4;fill:none}
+.edge{font-size:12px;fill:#a9adb5}
+.edge.c{text-anchor:middle}
+.edge.strong{fill:#f2f3f4}
+.edge.amber{fill:#e0b25a}
+.rule{stroke:#24272c;stroke-width:1}
+.group{font-size:13px;text-anchor:middle;fill:#a9adb5}
+.bracket{fill:none;stroke:#5a5f67;stroke-width:1}
+.rownum{font-size:34px;fill:#4a4e55}
+.rowname{font-size:15px}
+.inset{fill:none;stroke:#5a5f67;stroke-width:1;stroke-dasharray:2 3}
+.lamp{stroke:#8b9098;stroke-width:1;fill:#0d0f12}
+.lamp.on{fill:#f2f3f4;stroke:#f2f3f4}
+.lamp.half{fill:#7d8188;stroke:#a9adb5}
+.lamp.back{fill:#c9ccd1;fill-opacity:.55;stroke:#c9ccd1}
+.ring{fill:none;stroke:#f2f3f4;stroke-width:1.3}
+.view{fill:#f2f3f4;fill-opacity:.06;stroke:none}
+.wall{stroke:#a9adb5;stroke-width:2.5}
+.cam{fill:#0d0f12;stroke:#f2f3f4;stroke-width:1.2}
+.camfill{fill:#f2f3f4}
+.num{font-size:10px;text-anchor:middle;fill:#6f747c}
+.tiny{font-size:12px;fill:#a9adb5;white-space:pre}
+.notehead{fill:#f2f3f4}
+.zone{font-size:13.5px;text-anchor:middle;fill:#f2f3f4}
+.caption{font-family:'Palatino Linotype',Palatino,'Book Antiqua',serif;font-size:13.5px;fill:#c9ccd1}
+.captionhead{font-weight:bold;fill:#f2f3f4}
+</style>
+</defs>
+<rect width="1600" height="820" fill="#0d0f12"/>
+<rect class="inset" x="505" y="96" width="200" height="450" rx="8"/>
+<rect class="inset" x="775" y="96" width="360" height="450" rx="8"/>
+<text class="group" x="255" y="82">Performer</text>
+<text class="group" x="415" y="82">Capture</text>
+<text class="group" x="605" y="82">Browser page</text>
+<text class="group" x="955" y="82">Python bridge · same laptop</text>
+<text class="group" x="1315" y="82">Lighting console</text>
+<text class="group" x="1490" y="82">Movement Lab rig</text>
+<text class="rownum" x="40" y="162">1</text>
+<text class="rowname" x="68" y="147">Speech</text>
+<text class="rowname" x="68" y="166">to look</text>
+<text class="rownum" x="40" y="272">2</text>
+<text class="rowname" x="68" y="257">Gesture</text>
+<text class="rowname" x="68" y="276">to look</text>
+<text class="rownum" x="40" y="382">3</text>
+<text class="rowname" x="68" y="367">Hand distance</text>
+<text class="rowname" x="68" y="386">to fill</text>
+<text class="rownum" x="40" y="502">4</text>
+<text class="rowname" x="68" y="487">Feedback</text>
+<text class="rowname" x="68" y="506">and safety</text>
+<rect class="box " x="185" y="110" width="140" height="80" rx="6"/>
+<text class="title " x="255" y="145">Spoken phrase</text>
+<text class="sub" x="255" y="167">five phrases</text>
+<rect class="box " x="355" y="110" width="120" height="80" rx="6"/>
+<text class="title " x="415" y="155">Microphone</text>
+<rect class="box " x="520" y="110" width="170" height="80" rx="6"/>
+<text class="title " x="605" y="145">Audio capture</text>
+<text class="sub" x="605" y="167">16 kHz</text>
+<rect class="box " x="790" y="110" width="160" height="80" rx="6"/>
+<text class="title " x="870" y="145">Speech recognition</text>
+<text class="sub" x="870" y="167">Vosk, offline</text>
+<path class="line " d="M325 150 L355 150" marker-end="url(#head)"/>
+<path class="line " d="M475 150 L520 150" marker-end="url(#head)"/>
+<path class="line " d="M690 150 L790 150" marker-end="url(#head)"/>
+<path class="line " d="M950 150 L975 150" marker-end="url(#head)"/>
+<rect class="box " x="185" y="220" width="140" height="80" rx="6"/>
+<text class="title " x="255" y="255">Held gesture</text>
+<text class="sub" x="255" y="277">palm · fist · fire · ankh</text>
+<rect class="box " x="355" y="220" width="120" height="190" rx="6"/>
+<text class="title " x="415" y="320">Camera</text>
+<rect class="box " x="520" y="220" width="170" height="80" rx="6"/>
+<text class="title " x="605" y="255">Gesture hold</text>
+<text class="sub" x="605" y="277">MediaPipe, 0.6–0.7 s hold</text>
+<path class="line " d="M325 260 L355 260" marker-end="url(#head)"/>
+<path class="line " d="M475 260 L520 260" marker-end="url(#head)"/>
+<path class="line " d="M690 260 L975 260" marker-end="url(#head)"/>
+<rect class="box " x="185" y="330" width="140" height="80" rx="6"/>
+<text class="title " x="255" y="365">Two hands</text>
+<text class="sub" x="255" y="387">distance apart</text>
+<rect class="box " x="520" y="330" width="170" height="80" rx="6"/>
+<text class="title " x="605" y="365">Hand spacing</text>
+<text class="sub" x="605" y="387">MediaPipe, palm to palm</text>
+<path class="line " d="M325 370 L355 370" marker-end="url(#head)"/>
+<path class="line " d="M475 370 L520 370" marker-end="url(#head)"/>
+<path class="line " d="M690 370 L975 370" marker-end="url(#head)"/>
+<text class="edge c" x="740" y="82">local HTTP</text>
+<text class="edge c" x="740" y="141">audio</text>
+<text class="edge c" x="740" y="251">gesture</text>
+<text class="edge c" x="740" y="361">distance</text>
+<rect class="box " x="975" y="110" width="145" height="190" rx="6"/>
+<text class="title " x="1047.5" y="184">Look</text>
+<text class="sub" x="1047.5" y="206">level and colour</text>
+<text class="sub" x="1047.5" y="222">for every light,</text>
+<text class="sub" x="1047.5" y="238">2 s between cues</text>
+<rect class="box" x="975" y="330" width="145" height="80" rx="6"/>
+<text class="title" x="1047.5" y="354">Fill</text>
+<text class="sub" x="1047.5" y="372">5 steps, back wall</text>
+<text class="sub" x="1047.5" y="387">to performer</text>
+<circle class="lamp on" cx="1015.5" cy="399" r="4.5"/>
+<circle class="lamp on" cx="1031.5" cy="399" r="4.5"/>
+<circle class="lamp half" cx="1047.5" cy="399" r="4.5"/>
+<circle class="lamp off" cx="1063.5" cy="399" r="4.5"/>
+<circle class="lamp off" cx="1079.5" cy="399" r="4.5"/>
+<rect class="box " x="1250" y="110" width="130" height="300" rx="6"/>
+<text class="title " x="1315" y="265">ETC Eos</text>
+<rect class="box " x="1420" y="110" width="140" height="300" rx="6"/>
+<text class="title " x="1490" y="247">18 lights</text>
+<text class="sub" x="1490" y="269">RGBW zoom pars,</text>
+<text class="sub" x="1490" y="285">two rows of nine</text>
+<path class="line " d="M1120 205 L1250 205" marker-end="url(#head)"/>
+<path class="line " d="M1120 370 L1250 370" marker-end="url(#head)"/>
+<path class="line " d="M1380 260 L1420 260" marker-end="url(#head)"/>
+<text class="edge c strong" x="1212" y="195">OSC</text>
+<text class="edge c" x="1212" y="224">TCP 3032</text>
+<rect class="box " x="520" y="450" width="170" height="80" rx="6"/>
+<text class="title " x="605" y="477">Performer’s screen</text>
+<text class="sub" x="605" y="499">status text, step dots,</text>
+<text class="sub" x="605" y="515">3D stage preview</text>
+<path class="line dash" d="M775 490 L690 490" marker-end="url(#headGrey)"/>
+<text class="edge c" x="740" y="481">state</text>
+<path class="line dash" d="M520 490 L255 490 L255 410" marker-end="url(#headGrey)"/>
+<rect class="box amberbox" x="790" y="450" width="330" height="80" rx="6"/>
+<text class="title amber" x="955" y="476">Safety layer</text>
+<text class="sub" x="955" y="497">one controlling tab, Go live gate, rehearsal-only mode</text>
+<text class="sub" x="955" y="513">pause on lost heartbeat (1.5 s)</text>
+<path class="line amber" d="M1120 490 L1162 490 L1162 206" marker-end="url(#headAmber)"/>
+<text class="edge amber" x="1172" y="480">pauses output</text>
+<line class="rule" x1="40" y1="572" x2="1560" y2="572"/>
+<line class="line" x1="185" y1="622" x2="221" y2="622" marker-end="url(#head)"/>
+<text class="edge " x="235" y="626">signal</text>
+<line class="line dash" x1="185" y1="648" x2="221" y2="648" marker-end="url(#headGrey)"/>
+<text class="edge " x="235" y="652">feedback</text>
+<line class="line amber" x1="185" y1="674" x2="221" y2="674" marker-end="url(#headAmber)"/>
+<text class="edge " x="235" y="678">safety</text>
+<text class="edge " x="185" y="718">Rows 2 and 3 are separate camera modes.</text>
+<text class="edge " x="185" y="734">Speech runs with either.</text>
+<rect class="inset" x="760" y="592" width="800" height="162" rx="8"/>
+<text class="zone" style="text-anchor:start" x="778" y="620">Stage plan</text>
+<path class="view" d="M1120 664 L1520 628 V700z"/>
+<line class="wall" x1="1520" y1="624" x2="1520" y2="704"/>
+<circle class="lamp off" cx="1056" cy="642" r="7"/>
+<text class="num" x="1056" y="629">1</text>
+<circle class="lamp off" cx="1056" cy="686" r="7"/>
+<text class="num" x="1056" y="708">2</text>
+<circle class="lamp off" cx="1110" cy="642" r="7"/>
+<text class="num" x="1110" y="629">3</text>
+<circle class="lamp off" cx="1110" cy="686" r="7"/>
+<text class="num" x="1110" y="708">4</text>
+<circle class="lamp off" cx="1164" cy="642" r="7"/>
+<text class="num" x="1164" y="629">5</text>
+<circle class="lamp on" cx="1164" cy="686" r="7"/>
+<text class="num" x="1164" y="708">6</text>
+<circle class="lamp off" cx="1218" cy="642" r="7"/>
+<text class="num" x="1218" y="629">7</text>
+<circle class="lamp off" cx="1218" cy="686" r="7"/>
+<text class="num" x="1218" y="708">8</text>
+<circle class="lamp back" cx="1272" cy="642" r="7"/>
+<text class="num" x="1272" y="629">9</text>
+<circle class="lamp back" cx="1272" cy="686" r="7"/>
+<text class="num" x="1272" y="708">10</text>
+<circle class="lamp back" cx="1326" cy="642" r="7"/>
+<text class="num" x="1326" y="629">11</text>
+<circle class="lamp back" cx="1326" cy="686" r="7"/>
+<text class="num" x="1326" y="708">12</text>
+<circle class="lamp back" cx="1380" cy="642" r="7"/>
+<text class="num" x="1380" y="629">13</text>
+<circle class="lamp back" cx="1380" cy="686" r="7"/>
+<text class="num" x="1380" y="708">14</text>
+<circle class="lamp back" cx="1434" cy="642" r="7"/>
+<text class="num" x="1434" y="629">15</text>
+<circle class="lamp back" cx="1434" cy="686" r="7"/>
+<text class="num" x="1434" y="708">16</text>
+<circle class="lamp back" cx="1488" cy="642" r="7"/>
+<text class="num" x="1488" y="629">17</text>
+<circle class="lamp back" cx="1488" cy="686" r="7"/>
+<text class="num" x="1488" y="708">18</text>
+<circle class="ring" cx="1164" cy="686" r="12"/>
+<rect class="cam" x="1101" y="658" width="13" height="12" rx="2"/><path class="camfill" d="M1114 664 l7 -4.5 v9z"/>
+<text class="tiny" x="1512" y="612" style="text-anchor:end">back wall</text>
+<text class="tiny" x="1047" y="612">audience</text>
+<path class="bracket" d="M1042 716 V722 H1178 V716"/>
+<text class="zone" x="1110" y="740">Clear zone</text>
+<path class="bracket" d="M1204 716 V722 H1232 V716"/>
+<text class="zone" x="1218" y="740">Gap</text>
+<path class="bracket" d="M1258 716 V722 H1502 V716"/>
+<text class="zone" x="1380" y="740">Backdrop</text>
+<circle class="ring" cx="786" cy="644" r="7"/>
+<circle class="lamp on" cx="786" cy="644" r="4"/>
+<text class="tiny" x="804" y="648">performer, under light 6</text>
+<rect class="cam" x="778" y="660" width="13" height="12" rx="2"/><path class="camfill" d="M791 666 l7 -4.5 v9z"/>
+<text class="tiny" x="804" y="670">camera, near light 4</text>
+<text class="tiny" x="778" y="700"><tspan class="notehead">Clear zone</tspan>  performer light only</text>
+<text class="tiny" x="778" y="717"><tspan class="notehead">Gap</tspan>  dark</text>
+<text class="tiny" x="778" y="734"><tspan class="notehead">Backdrop</tspan>  looks and fill</text>
+<line class="rule" x1="40" y1="770" x2="1560" y2="770"/>
+<text class="caption" x="40" y="790"><tspan class="captionhead">Figure 1.</tspan> System overview. The browser tracks gestures and hand spacing with MediaPipe; the Python bridge recognises speech with Vosk. A held gesture or a spoken phrase calls one of nine looks;</text>
+<text class="caption" x="40" y="808">hand spacing sets how many of five light steps are on. The bridge sends each change to the ETC Eos console over OSC.</text>
+</svg>

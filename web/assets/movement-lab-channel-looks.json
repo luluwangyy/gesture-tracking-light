@@ -1,0 +1,998 @@
+{
+  "title": "Movement Lab channel looks",
+  "performer_channel": 6,
+  "performer_level": 80,
+  "looks": [
+    {
+      "id": "reveal",
+      "name": "Dawn",
+      "inputs": "Open palm",
+      "triggers": [
+        "Open_Palm"
+      ],
+      "description": "The performer turns red. One wide blue pool opens behind them; everything else is dark.",
+      "channels": [
+        {
+          "channel": 1,
+          "level": 0
+        },
+        {
+          "channel": 2,
+          "level": 0
+        },
+        {
+          "channel": 3,
+          "level": 0
+        },
+        {
+          "channel": 4,
+          "level": 0
+        },
+        {
+          "channel": 5,
+          "level": 0
+        },
+        {
+          "channel": 6,
+          "level": 80.0,
+          "zoom": 30,
+          "color": "#ff1a14"
+        },
+        {
+          "channel": 7,
+          "level": 0
+        },
+        {
+          "channel": 8,
+          "level": 0
+        },
+        {
+          "channel": 9,
+          "level": 0
+        },
+        {
+          "channel": 10,
+          "level": 0
+        },
+        {
+          "channel": 11,
+          "level": 0
+        },
+        {
+          "channel": 12,
+          "level": 80,
+          "zoom": 50,
+          "color": "#0a2cff"
+        },
+        {
+          "channel": 13,
+          "level": 0
+        },
+        {
+          "channel": 14,
+          "level": 0
+        },
+        {
+          "channel": 15,
+          "level": 0
+        },
+        {
+          "channel": 16,
+          "level": 0
+        },
+        {
+          "channel": 17,
+          "level": 0
+        },
+        {
+          "channel": 18,
+          "level": 0
+        },
+        {
+          "channel": 28,
+          "level": 0
+        },
+        {
+          "channel": 30,
+          "level": 0
+        },
+        {
+          "channel": 31,
+          "level": 0
+        },
+        {
+          "channel": 32,
+          "level": 0
+        }
+      ]
+    },
+    {
+      "id": "blackout",
+      "name": "Black",
+      "inputs": "Fist",
+      "triggers": [
+        "Closed_Fist"
+      ],
+      "description": "The backdrop goes out. The performer light dims to 40% in pure white.",
+      "channels": [
+        {
+          "channel": 1,
+          "level": 0
+        },
+        {
+          "channel": 2,
+          "level": 0
+        },
+        {
+          "channel": 3,
+          "level": 0
+        },
+        {
+          "channel": 4,
+          "level": 0
+        },
+        {
+          "channel": 5,
+          "level": 0
+        },
+        {
+          "channel": 6,
+          "level": 40,
+          "zoom": 30,
+          "color": "#ffffff"
+        },
+        {
+          "channel": 7,
+          "level": 0
+        },
+        {
+          "channel": 8,
+          "level": 0
+        },
+        {
+          "channel": 9,
+          "level": 0
+        },
+        {
+          "channel": 10,
+          "level": 0
+        },
+        {
+          "channel": 11,
+          "level": 0
+        },
+        {
+          "channel": 12,
+          "level": 0
+        },
+        {
+          "channel": 13,
+          "level": 0
+        },
+        {
+          "channel": 14,
+          "level": 0
+        },
+        {
+          "channel": 15,
+          "level": 0
+        },
+        {
+          "channel": 16,
+          "level": 0
+        },
+        {
+          "channel": 17,
+          "level": 0
+        },
+        {
+          "channel": 18,
+          "level": 0
+        },
+        {
+          "channel": 28,
+          "level": 0
+        },
+        {
+          "channel": 30,
+          "level": 0
+        },
+        {
+          "channel": 31,
+          "level": 0
+        },
+        {
+          "channel": 32,
+          "level": 0
+        }
+      ]
+    },
+    {
+      "id": "fire",
+      "name": "Ember",
+      "inputs": "Fire gesture",
+      "triggers": [
+        "Fire_Gesture"
+      ],
+      "description": "The far end burns deep red and cools to gold as it approaches. One row runs hotter.",
+      "channels": [
+        {
+          "channel": 1,
+          "level": 0
+        },
+        {
+          "channel": 2,
+          "level": 0
+        },
+        {
+          "channel": 3,
+          "level": 0
+        },
+        {
+          "channel": 4,
+          "level": 0
+        },
+        {
+          "channel": 5,
+          "level": 0
+        },
+        {
+          "channel": 6,
+          "level": 80.0,
+          "zoom": 30,
+          "color": "#fff1e0"
+        },
+        {
+          "channel": 7,
+          "level": 0
+        },
+        {
+          "channel": 8,
+          "level": 0
+        },
+        {
+          "channel": 9,
+          "level": 30,
+          "zoom": 20,
+          "color": "#ffd58a"
+        },
+        {
+          "channel": 10,
+          "level": 18,
+          "zoom": 20,
+          "color": "#ffd58a"
+        },
+        {
+          "channel": 11,
+          "level": 39,
+          "zoom": 20,
+          "color": "#ffd58a"
+        },
+        {
+          "channel": 12,
+          "level": 24,
+          "zoom": 20,
+          "color": "#ffd58a"
+        },
+        {
+          "channel": 13,
+          "level": 48,
+          "zoom": 20,
+          "color": "#ff9a3c"
+        },
+        {
+          "channel": 14,
+          "level": 29,
+          "zoom": 20,
+          "color": "#ff9a3c"
+        },
+        {
+          "channel": 15,
+          "level": 56,
+          "zoom": 20,
+          "color": "#ff5a1f"
+        },
+        {
+          "channel": 16,
+          "level": 34,
+          "zoom": 20,
+          "color": "#ff5a1f"
+        },
+        {
+          "channel": 17,
+          "level": 65,
+          "zoom": 20,
+          "color": "#e0140f"
+        },
+        {
+          "channel": 18,
+          "level": 40,
+          "zoom": 20,
+          "color": "#e0140f"
+        },
+        {
+          "channel": 28,
+          "level": 0
+        },
+        {
+          "channel": 30,
+          "level": 0
+        },
+        {
+          "channel": 31,
+          "level": 0
+        },
+        {
+          "channel": 32,
+          "level": 0
+        }
+      ]
+    },
+    {
+      "id": "halo",
+      "name": "Halo",
+      "inputs": "Ankh pose",
+      "triggers": [
+        "Ankh_Pose"
+      ],
+      "description": "One bright pale-gold column behind the performer, seen by the camera behind the head. Faint indigo beside it.",
+      "channels": [
+        {
+          "channel": 1,
+          "level": 0
+        },
+        {
+          "channel": 2,
+          "level": 0
+        },
+        {
+          "channel": 3,
+          "level": 0
+        },
+        {
+          "channel": 4,
+          "level": 0
+        },
+        {
+          "channel": 5,
+          "level": 0
+        },
+        {
+          "channel": 6,
+          "level": 80.0,
+          "zoom": 30,
+          "color": "#fff1e0"
+        },
+        {
+          "channel": 7,
+          "level": 0
+        },
+        {
+          "channel": 8,
+          "level": 0
+        },
+        {
+          "channel": 9,
+          "level": 8,
+          "zoom": 20,
+          "color": "#2f3bff"
+        },
+        {
+          "channel": 10,
+          "level": 0
+        },
+        {
+          "channel": 11,
+          "level": 8,
+          "zoom": 20,
+          "color": "#2f3bff"
+        },
+        {
+          "channel": 12,
+          "level": 0
+        },
+        {
+          "channel": 13,
+          "level": 8,
+          "zoom": 20,
+          "color": "#2f3bff"
+        },
+        {
+          "channel": 14,
+          "level": 95,
+          "zoom": 20,
+          "color": "#fff6dc"
+        },
+        {
+          "channel": 15,
+          "level": 8,
+          "zoom": 20,
+          "color": "#2f3bff"
+        },
+        {
+          "channel": 16,
+          "level": 0
+        },
+        {
+          "channel": 17,
+          "level": 8,
+          "zoom": 20,
+          "color": "#2f3bff"
+        },
+        {
+          "channel": 18,
+          "level": 0
+        },
+        {
+          "channel": 28,
+          "level": 0
+        },
+        {
+          "channel": 30,
+          "level": 0
+        },
+        {
+          "channel": 31,
+          "level": 0
+        },
+        {
+          "channel": 32,
+          "level": 0
+        }
+      ]
+    },
+    {
+      "id": "white",
+      "name": "First light",
+      "inputs": "“Let there be light”",
+      "triggers": [
+        "speech_light"
+      ],
+      "description": "The whole depth of the room switches to cool daylight at once.",
+      "channels": [
+        {
+          "channel": 1,
+          "level": 0
+        },
+        {
+          "channel": 2,
+          "level": 0
+        },
+        {
+          "channel": 3,
+          "level": 0
+        },
+        {
+          "channel": 4,
+          "level": 0
+        },
+        {
+          "channel": 5,
+          "level": 0
+        },
+        {
+          "channel": 6,
+          "level": 80.0,
+          "zoom": 30,
+          "color": "#fff1e0"
+        },
+        {
+          "channel": 7,
+          "level": 0
+        },
+        {
+          "channel": 8,
+          "level": 0
+        },
+        {
+          "channel": 9,
+          "level": 95,
+          "zoom": 20,
+          "color": "#f3f7ff"
+        },
+        {
+          "channel": 10,
+          "level": 95,
+          "zoom": 20,
+          "color": "#f3f7ff"
+        },
+        {
+          "channel": 11,
+          "level": 95,
+          "zoom": 20,
+          "color": "#f3f7ff"
+        },
+        {
+          "channel": 12,
+          "level": 95,
+          "zoom": 20,
+          "color": "#f3f7ff"
+        },
+        {
+          "channel": 13,
+          "level": 95,
+          "zoom": 20,
+          "color": "#f3f7ff"
+        },
+        {
+          "channel": 14,
+          "level": 95,
+          "zoom": 20,
+          "color": "#f3f7ff"
+        },
+        {
+          "channel": 15,
+          "level": 95,
+          "zoom": 20,
+          "color": "#f3f7ff"
+        },
+        {
+          "channel": 16,
+          "level": 95,
+          "zoom": 20,
+          "color": "#f3f7ff"
+        },
+        {
+          "channel": 17,
+          "level": 95,
+          "zoom": 20,
+          "color": "#f3f7ff"
+        },
+        {
+          "channel": 18,
+          "level": 95,
+          "zoom": 20,
+          "color": "#f3f7ff"
+        },
+        {
+          "channel": 28,
+          "level": 0
+        },
+        {
+          "channel": 30,
+          "level": 0
+        },
+        {
+          "channel": 31,
+          "level": 0
+        },
+        {
+          "channel": 32,
+          "level": 0
+        }
+      ]
+    },
+    {
+      "id": "transformation",
+      "name": "Trick",
+      "inputs": "“Abracadabra”",
+      "triggers": [
+        "speech_abracadabra"
+      ],
+      "description": "A zigzag of small silver-white pools crosses into the distance. Only the last one is warm.",
+      "channels": [
+        {
+          "channel": 1,
+          "level": 0
+        },
+        {
+          "channel": 2,
+          "level": 0
+        },
+        {
+          "channel": 3,
+          "level": 0
+        },
+        {
+          "channel": 4,
+          "level": 0
+        },
+        {
+          "channel": 5,
+          "level": 0
+        },
+        {
+          "channel": 6,
+          "level": 80.0,
+          "zoom": 30,
+          "color": "#fff1e0"
+        },
+        {
+          "channel": 7,
+          "level": 0
+        },
+        {
+          "channel": 8,
+          "level": 0
+        },
+        {
+          "channel": 9,
+          "level": 0
+        },
+        {
+          "channel": 10,
+          "level": 60,
+          "zoom": 20,
+          "color": "#e8eeff"
+        },
+        {
+          "channel": 11,
+          "level": 60,
+          "zoom": 20,
+          "color": "#e8eeff"
+        },
+        {
+          "channel": 12,
+          "level": 0
+        },
+        {
+          "channel": 13,
+          "level": 0
+        },
+        {
+          "channel": 14,
+          "level": 60,
+          "zoom": 20,
+          "color": "#e8eeff"
+        },
+        {
+          "channel": 15,
+          "level": 60,
+          "zoom": 20,
+          "color": "#e8eeff"
+        },
+        {
+          "channel": 16,
+          "level": 0
+        },
+        {
+          "channel": 17,
+          "level": 0
+        },
+        {
+          "channel": 18,
+          "level": 85,
+          "zoom": 20,
+          "color": "#ffd58a"
+        },
+        {
+          "channel": 28,
+          "level": 0
+        },
+        {
+          "channel": 30,
+          "level": 0
+        },
+        {
+          "channel": 31,
+          "level": 0
+        },
+        {
+          "channel": 32,
+          "level": 0
+        }
+      ]
+    },
+    {
+      "id": "barrier",
+      "name": "Wall",
+      "inputs": "“They shall not pass”",
+      "triggers": [
+        "speech_pass"
+      ],
+      "description": "One hard red column behind the performer, with a low red spill beside and beyond it.",
+      "channels": [
+        {
+          "channel": 1,
+          "level": 0
+        },
+        {
+          "channel": 2,
+          "level": 0
+        },
+        {
+          "channel": 3,
+          "level": 0
+        },
+        {
+          "channel": 4,
+          "level": 0
+        },
+        {
+          "channel": 5,
+          "level": 0
+        },
+        {
+          "channel": 6,
+          "level": 80.0,
+          "zoom": 30,
+          "color": "#fff1e0"
+        },
+        {
+          "channel": 7,
+          "level": 0
+        },
+        {
+          "channel": 8,
+          "level": 0
+        },
+        {
+          "channel": 9,
+          "level": 35,
+          "zoom": 20,
+          "color": "#ff1a14"
+        },
+        {
+          "channel": 10,
+          "level": 100,
+          "zoom": 20,
+          "color": "#ff1a14"
+        },
+        {
+          "channel": 11,
+          "level": 22,
+          "zoom": 20,
+          "color": "#b3100c"
+        },
+        {
+          "channel": 12,
+          "level": 0
+        },
+        {
+          "channel": 13,
+          "level": 0
+        },
+        {
+          "channel": 14,
+          "level": 0
+        },
+        {
+          "channel": 15,
+          "level": 0
+        },
+        {
+          "channel": 16,
+          "level": 0
+        },
+        {
+          "channel": 17,
+          "level": 0
+        },
+        {
+          "channel": 18,
+          "level": 0
+        },
+        {
+          "channel": 28,
+          "level": 0
+        },
+        {
+          "channel": 30,
+          "level": 0
+        },
+        {
+          "channel": 31,
+          "level": 0
+        },
+        {
+          "channel": 32,
+          "level": 0
+        }
+      ]
+    },
+    {
+      "id": "command",
+      "name": "Command",
+      "inputs": "“At my command”",
+      "triggers": [
+        "speech_command"
+      ],
+      "description": "A single file of hard, cold columns lines up behind the performer on their own row.",
+      "channels": [
+        {
+          "channel": 1,
+          "level": 0
+        },
+        {
+          "channel": 2,
+          "level": 0
+        },
+        {
+          "channel": 3,
+          "level": 0
+        },
+        {
+          "channel": 4,
+          "level": 0
+        },
+        {
+          "channel": 5,
+          "level": 0
+        },
+        {
+          "channel": 6,
+          "level": 80.0,
+          "zoom": 30,
+          "color": "#fff1e0"
+        },
+        {
+          "channel": 7,
+          "level": 0
+        },
+        {
+          "channel": 8,
+          "level": 0
+        },
+        {
+          "channel": 9,
+          "level": 0
+        },
+        {
+          "channel": 10,
+          "level": 85,
+          "zoom": 20,
+          "color": "#dcebff"
+        },
+        {
+          "channel": 11,
+          "level": 0
+        },
+        {
+          "channel": 12,
+          "level": 85,
+          "zoom": 20,
+          "color": "#dcebff"
+        },
+        {
+          "channel": 13,
+          "level": 0
+        },
+        {
+          "channel": 14,
+          "level": 85,
+          "zoom": 20,
+          "color": "#dcebff"
+        },
+        {
+          "channel": 15,
+          "level": 0
+        },
+        {
+          "channel": 16,
+          "level": 85,
+          "zoom": 20,
+          "color": "#dcebff"
+        },
+        {
+          "channel": 17,
+          "level": 0
+        },
+        {
+          "channel": 18,
+          "level": 85,
+          "zoom": 20,
+          "color": "#dcebff"
+        },
+        {
+          "channel": 28,
+          "level": 0
+        },
+        {
+          "channel": 30,
+          "level": 0
+        },
+        {
+          "channel": 31,
+          "level": 0
+        },
+        {
+          "channel": 32,
+          "level": 0
+        }
+      ]
+    },
+    {
+      "id": "afterglow",
+      "name": "Afterglow",
+      "inputs": "“Stand down”",
+      "triggers": [
+        "speech_stand_down"
+      ],
+      "description": "One low amber pool is left behind the performer.",
+      "channels": [
+        {
+          "channel": 1,
+          "level": 0
+        },
+        {
+          "channel": 2,
+          "level": 0
+        },
+        {
+          "channel": 3,
+          "level": 0
+        },
+        {
+          "channel": 4,
+          "level": 0
+        },
+        {
+          "channel": 5,
+          "level": 0
+        },
+        {
+          "channel": 6,
+          "level": 80.0,
+          "zoom": 30,
+          "color": "#fff1e0"
+        },
+        {
+          "channel": 7,
+          "level": 0
+        },
+        {
+          "channel": 8,
+          "level": 0
+        },
+        {
+          "channel": 9,
+          "level": 16,
+          "zoom": 20,
+          "color": "#ff9a3c"
+        },
+        {
+          "channel": 10,
+          "level": 0
+        },
+        {
+          "channel": 11,
+          "level": 0
+        },
+        {
+          "channel": 12,
+          "level": 0
+        },
+        {
+          "channel": 13,
+          "level": 0
+        },
+        {
+          "channel": 14,
+          "level": 0
+        },
+        {
+          "channel": 15,
+          "level": 0
+        },
+        {
+          "channel": 16,
+          "level": 0
+        },
+        {
+          "channel": 17,
+          "level": 0
+        },
+        {
+          "channel": 18,
+          "level": 0
+        },
+        {
+          "channel": 28,
+          "level": 0
+        },
+        {
+          "channel": 30,
+          "level": 0
+        },
+        {
+          "channel": 31,
+          "level": 0
+        },
+        {
+          "channel": 32,
+          "level": 0
+        }
+      ]
+    }
+  ]
+}

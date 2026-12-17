@@ -1,0 +1,21 @@
+{
+	admin off
+	auto_https disable_redirects
+	skip_install_trust
+}
+
+https://{$GESTURE_LIGHT_SHARED_HOST} {
+	bind {$GESTURE_LIGHT_BIND_ADDRESS}
+	tls internal
+	route {
+		@outside_operator_network not remote_ip {$GESTURE_LIGHT_OPERATOR_NETWORK}
+		respond @outside_operator_network 403
+		basic_auth {
+			operator {$GESTURE_LIGHT_PASSWORD_HASH}
+		}
+		reverse_proxy 127.0.0.1:8765 {
+			header_up -Authorization
+			header_up X-Gesture-Light-Proxy-Key {$GESTURE_LIGHT_PROXY_KEY}
+		}
+	}
+}
