@@ -84,4 +84,4 @@ Tests use simulated consoles and do not establish how the fixtures look. Camera 
 
 ## Credits
 
-*How to Make the Air Obey* is a project by Liz Magic Laser and Ruth Estévez at the Barnard Movement Lab. Interactive lighting system and lighting design by Yueyi Lulu Wang.
+*How to Make the Air Obey* is a project by Liz Magic Laser and Ruth Estévez at the Barnard Movement Lab. Interactive lighting system and lighting design is developed by Lulu Yueyi Wang.
