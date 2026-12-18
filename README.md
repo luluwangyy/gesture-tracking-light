@@ -69,14 +69,16 @@ Each artist can choose the movements and phrases that belong in their piece, map
 
 - **Cue sheet** assigns each gesture or phrase to an existing Eos cue, one channel, or a look of several channels.
 - **Performer stands under light** moves every look with the performer.
-- The looks are composed in `stage_looks.py`; the rig layout is in `web/assets/movement-lab-fixtures.json`.
+- The looks are composed in `bridge/stage_looks.py`; the rig layout is in `web/assets/movement-lab-fixtures.json`.
 
 For several operators sharing one bridge computer, see [shared live control](docs/shared-live-control.md).
 
 ## Development
 
 ```text
-python -m unittest discover -s tests
+cd bridge
+python -m unittest discover -s ../tests
+cd ..
 node --test tests/*.mjs
 ```
 

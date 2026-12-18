@@ -17,7 +17,7 @@ if not errorlevel 1 (
 echo Python 3.10 or later is required. Install Python, then open this setup again.
 goto finish
 :install
-".venv\Scripts\python.exe" setup_speech.py --enhanced
+".venv\Scripts\python.exe" bridge\setup_speech.py --enhanced
 if errorlevel 1 goto failed
 goto finish
 :failed

@@ -31,8 +31,9 @@ from cue_output import CAMERA_EVIDENCE_MAX_AGE, CueIntent, CueLane, output_label
 from stage_looks import PERFORMER_DEFAULT, PERFORMER_LEVEL_DEFAULT, breath_steps, build_looks, clear_zone, fixed_zoom, performer_rows, performer_settings, row_steps
 from mapping_outputs import CHANNEL_OUTPUT_TYPES, mapping_target, output_key, validate_mapping_output
 
-ROOT = Path(__file__).resolve().parent
-try:BUILD_VERSION=(ROOT/'VERSION').read_text(encoding='utf-8').strip()[:80] or 'development'
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+try:BUILD_VERSION=(HERE/'VERSION').read_text(encoding='utf-8').strip()[:80] or 'development'
 except OSError:BUILD_VERSION='development'
 SPEECH_CUE_OFFERED = 'Phrase recognized · cue requested'
 SHOULDER_SPACING_MAX = 12        # Widest hand spacing, in shoulder widths.

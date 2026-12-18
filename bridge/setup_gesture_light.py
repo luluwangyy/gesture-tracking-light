@@ -7,7 +7,7 @@ import struct
 import subprocess
 import sys
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 PYTHON_HELP = 'Install the 64-bit Python 3.12 release from https://www.python.org/downloads/release/python-31210/ and open this setup again.'
 
 
@@ -57,7 +57,7 @@ def validate_environment(executable, run):
 def bootstrap(root=ROOT, run=subprocess.run, is_running=controller_running, output=print, enhanced=False):
     require_supported_python()
     root = Path(root).resolve()
-    if not (root / 'app.py').is_file() or not (root / 'setup_speech.py').is_file():
+    if not (root / 'bridge' / 'app.py').is_file() or not (root / 'bridge' / 'setup_speech.py').is_file():
         raise SetupError('Controller files are missing. Extract the entire ZIP first, then open the setup launcher inside the extracted folder.')
     if is_running():
         raise SetupError('A controller is already running at http://127.0.0.1:8765. '
@@ -85,7 +85,7 @@ def bootstrap(root=ROOT, run=subprocess.run, is_running=controller_running, outp
             raise SetupError('Python did not create the expected environment. Extract into a new writable folder and try setup again.')
     output('Installing and checking offline voice recognition. Downloads may take several minutes…', flush=True)
     try:
-        command = [str(python), '-u', str(root / 'setup_speech.py')]
+        command = [str(python), '-u', str(root / 'bridge' / 'setup_speech.py')]
         if enhanced:
             command.append('--enhanced')
         run(command, check=True, cwd=str(root))
@@ -96,7 +96,7 @@ def bootstrap(root=ROOT, run=subprocess.run, is_running=controller_running, outp
     output('Setup complete. Starting Gesture Tracking Light…', flush=True)
     output('Next time, use Start Gesture Tracking Light for normal offline startup.', flush=True)
     try:
-        result = run([str(python), '-u', str(root / 'app.py')], cwd=str(root))
+        result = run([str(python), '-u', str(root / 'bridge' / 'app.py')], cwd=str(root))
     except OSError as error:
         raise SetupError('Setup finished, but the controller could not start. Open the normal Start Gesture Tracking Light launcher in this folder.') from error
     if result.returncode:

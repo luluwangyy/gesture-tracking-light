@@ -9,4 +9,4 @@ if ! "$python" -c 'import sys; sys.exit(sys.version_info < (3, 10))' >/dev/null 
     printf '%s\n' 'Gesture Tracking Light needs Python 3.10 or later. Install Python 3.12 or 3.13 and try again.' >&2
     exit 1
 fi
-exec "$python" app.py
+exec "$python" bridge/app.py

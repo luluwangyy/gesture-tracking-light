@@ -9,12 +9,13 @@ import sys
 import urllib.request
 import zipfile
 
-ROOT=Path(__file__).resolve().parent
+HERE=Path(__file__).resolve().parent
+ROOT=HERE.parent
 
 
 def install(requirements):
     subprocess.run([sys.executable,'-m','pip','install','--disable-pip-version-check',
-                    '-r',str(ROOT/requirements)],check=True)
+                    '-r',str(HERE/requirements)],check=True)
 
 
 def sha256(path):
@@ -27,7 +28,7 @@ def sha256(path):
 
 def setup_vosk():
     install('requirements-speech.txt')
-    manifest=json.loads((ROOT/'speech-model.json').read_text(encoding='utf-8'))
+    manifest=json.loads((HERE/'speech-model.json').read_text(encoding='utf-8'))
     models=ROOT/'models';models.mkdir(exist_ok=True)
     model=models/manifest['name']
     if not (model/'am'/'final.mdl').is_file():
@@ -53,7 +54,7 @@ def setup_vosk():
 def setup_enhanced():
     from speech_enhanced import MODEL_FILES, MODEL_NAME
     install('requirements-speech-enhanced.txt')
-    manifest = json.loads((ROOT/'speech-enhanced-model.json').read_text(encoding='utf-8'))
+    manifest = json.loads((HERE/'speech-enhanced-model.json').read_text(encoding='utf-8'))
     if manifest['name'] != MODEL_NAME or set(manifest['files']) != set(MODEL_FILES):
         raise ValueError('Enhanced speech model manifest does not match the decoder')
     destination = ROOT/'models'/MODEL_NAME

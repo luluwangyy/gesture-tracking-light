@@ -7,7 +7,7 @@ where py >nul 2>&1
 if not errorlevel 1 (
   py -3.12 -c "import struct,sys; sys.exit(sys.version_info[:2] != (3,12) or struct.calcsize('P') != 8)" >nul 2>&1
   if not errorlevel 1 (
-    py -3.12 setup_gesture_light.py %*
+    py -3.12 bridge\setup_gesture_light.py %*
     goto finish
   )
 )
@@ -15,7 +15,7 @@ if not errorlevel 1 (
 for %%P in (python3.12.exe python.exe python3.exe) do (
   %%P -c "import struct,sys; sys.exit(sys.version_info[:2] != (3,12) or struct.calcsize('P') != 8)" >nul 2>&1
   if not errorlevel 1 (
-    %%P setup_gesture_light.py %*
+    %%P bridge\setup_gesture_light.py %*
     goto finish
   )
 )

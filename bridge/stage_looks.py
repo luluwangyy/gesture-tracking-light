@@ -229,6 +229,6 @@ def asset_document():
 
 
 if __name__ == '__main__':
-    asset = Path(__file__).resolve().parent / 'web' / 'assets' / 'movement-lab-channel-looks.json'
+    asset = Path(__file__).resolve().parent.parent / 'web' / 'assets' / 'movement-lab-channel-looks.json'
     asset.write_text(json.dumps(asset_document(), ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print(f'Wrote {asset}')

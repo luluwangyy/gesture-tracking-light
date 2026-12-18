@@ -15,8 +15,9 @@ class BootstrapTests(unittest.TestCase):
         self.folder = tempfile.TemporaryDirectory()
         self.addCleanup(self.folder.cleanup)
         self.root = Path(self.folder.name).resolve()
-        (self.root / 'app.py').touch()
-        (self.root / 'setup_speech.py').touch()
+        (self.root / 'bridge').mkdir()
+        (self.root / 'bridge' / 'app.py').touch()
+        (self.root / 'bridge' / 'setup_speech.py').touch()
         self.calls = []
         self.runtime = patch('setup_gesture_light.require_supported_python')
         self.runtime.start()
@@ -37,9 +38,9 @@ class BootstrapTests(unittest.TestCase):
         self.assertEqual(self.setup(), 0)
         commands = [call[0] for call in self.calls]
         self.assertIn('venv', commands[0])
-        self.assertEqual(commands[1][-1], str(self.root / 'setup_speech.py'))
+        self.assertEqual(commands[1][-1], str(self.root / 'bridge' / 'setup_speech.py'))
         self.assertNotIn('--enhanced', commands[1])
-        self.assertEqual(commands[2][-1], str(self.root / 'app.py'))
+        self.assertEqual(commands[2][-1], str(self.root / 'bridge' / 'app.py'))
         self.assertTrue(all(call[1].get('cwd') == str(self.root) for call in self.calls))
 
     def test_existing_supported_environment_is_reused(self):
@@ -57,16 +58,16 @@ class BootstrapTests(unittest.TestCase):
 
     def test_failed_voice_install_does_not_start_app(self):
         def runner(command, **kwargs):
-            if str(self.root / 'setup_speech.py') in command:
+            if str(self.root / 'bridge' / 'setup_speech.py') in command:
                 raise subprocess.CalledProcessError(1, command)
             return self.run_command(command, **kwargs)
         with self.assertRaisesRegex(SetupError, 'internet connection'):
             self.setup(run=runner)
-        self.assertFalse(any(str(self.root / 'app.py') in call[0] for call in self.calls))
+        self.assertFalse(any(str(self.root / 'bridge' / 'app.py') in call[0] for call in self.calls))
 
     def test_enhanced_recognition_requires_explicit_option(self):
         self.setup(enhanced=True)
-        setup_commands = [command for command, _ in self.calls if str(self.root / 'setup_speech.py') in command]
+        setup_commands = [command for command, _ in self.calls if str(self.root / 'bridge' / 'setup_speech.py') in command]
         self.assertEqual(setup_commands[0][-1], '--enhanced')
 
     def test_incomplete_environment_is_not_removed(self):
@@ -78,7 +79,7 @@ class BootstrapTests(unittest.TestCase):
         self.assertEqual(self.calls, [])
 
     def test_partial_zip_has_clear_error_and_does_not_install(self):
-        (self.root / 'setup_speech.py').unlink()
+        (self.root / 'bridge' / 'setup_speech.py').unlink()
         with self.assertRaisesRegex(SetupError, 'Extract the entire ZIP'):
             self.setup()
         self.assertEqual(self.calls, [])

@@ -11,8 +11,8 @@ Run the bridge on one Windows PC or Mac that can reach the ETC Eos desk. Operato
 5. Stop any existing Gesture Tracking Light process on the host. Start the bridge and Caddy in separate terminals from the project folder. Use the same Python environment you use for local Gesture Tracking Light.
 
 ```text
-python app.py --no-browser --shared-origin https://192.168.1.25:8443
-caddy run --config Caddyfile.shared --adapter caddyfile
+python bridge/app.py --no-browser --shared-origin https://192.168.1.25:8443
+caddy run --config docs/Caddyfile.shared --adapter caddyfile
 ```
 
 The included Caddy configuration uses its internal certificate authority. Have the venue administrator install that authority's root certificate on the operator computers, or configure Caddy with a certificate already trusted by those computers. Chrome and Edge need trusted HTTPS for remote camera and microphone access. [Caddy local HTTPS](https://caddyserver.com/docs/automatic-https#local-https)

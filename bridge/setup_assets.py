@@ -4,7 +4,7 @@ import urllib.request
 import hashlib
 import json
 
-ROOT = Path(__file__).parent / 'web' / 'assets'
+ROOT = Path(__file__).resolve().parent.parent / 'web' / 'assets'
 VERSION = '0.10.22-rc.20250304'
 BASE = f'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@{VERSION}/'
 FILES = {name: BASE + name for name in ['vision_bundle.mjs', 'wasm/vision_wasm_internal.js', 'wasm/vision_wasm_internal.wasm', 'wasm/vision_wasm_nosimd_internal.js', 'wasm/vision_wasm_nosimd_internal.wasm']}

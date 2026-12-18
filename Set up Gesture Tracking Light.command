@@ -15,7 +15,7 @@ if [ -z "$python_command" ]; then
         'Install the macOS universal2 Python 3.12 package from https://www.python.org/downloads/release/python-31210/ then open this setup again.' \
         'Extract the entire Gesture Tracking Light ZIP before running setup.'
 else
-    "$python_command" setup_gesture_light.py "$@"
+    "$python_command" bridge/setup_gesture_light.py "$@"
 fi
 printf '\n%s\n' 'Press Return to close this window.'
 read -r answer

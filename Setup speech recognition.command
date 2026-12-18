@@ -12,4 +12,4 @@ fi
 if [ "$python" = python3 ]; then
     "$python" -m venv .venv || exit 1
 fi
-exec .venv/bin/python setup_speech.py "$@"
+exec .venv/bin/python bridge/setup_speech.py "$@"
