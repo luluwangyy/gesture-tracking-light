@@ -6,19 +6,6 @@ Gesture Tracking Light turns held gestures, spoken phrases and the distance betw
 
 ▶ Click any preview to watch the full video.
 
-| | |
-| --- | --- |
-| **Year** | Fall 2026 |
-| **Context** | Barnard Movement Lab residency of Liz Magic Laser and Ruth Estévez |
-| **Role** | Lighting designer in the collaboration; I proposed and built the interactive lighting system |
-| **Tools** | MediaPipe · Vosk · Python · OSC · ETC Eos |
-
-## Overview
-
-I joined Liz Magic Laser and Ruth Estévez as a collaborator on *How to Make the Air Obey*. We study how politicians' hand gestures work like spells that can calm or stir a crowd.
-
-This program lets a performer or visitor do the same with light. A held gesture or a spoken incantation calls a lighting look. Moving the hands apart fills the room with light, step by step, from the back wall toward the performer.
-
 ## Demos
 
 | Gestures | Hands apart |
