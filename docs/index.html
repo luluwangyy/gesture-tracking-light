@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gesture Tracking Light</title>
+<meta name="description" content="An interactive system that turns held gestures, spoken phrases and the distance between two hands into responsive theatrical lighting commands.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Averia+Serif+Libre:ital,wght@0,300;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #0a0a0c;
+  --bg-alt: #1a1b20;
+  --text: #f1f1ee;
+  --muted: #a9aeb8;
+  --border: rgba(255, 255, 255, 0.16);
+  --rule: rgba(255, 255, 255, 0.18);
+  --sans: "Instrument Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --serif: "Averia Serif Libre", Georgia, "Times New Roman", serif;
+  --gutter: clamp(1.25rem, 3.5vw, 3rem);
+  --max: 1180px;
+  --body-max: 860px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+}
+img, video { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+h1, h2 { margin: 0; line-height: 1.1; }
+p { margin: 0; }
+
+.hero {
+  max-width: var(--max);
+  margin-inline: auto;
+  padding: 4.5rem var(--gutter) 2rem;
+}
+.hero .eyebrow {
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+.hero h1 {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  letter-spacing: -0.01em;
+}
+.hero .subtitle {
+  margin-top: 0.75rem;
+  max-width: 62ch;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.25rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.hero .hero-caption {
+  margin-top: 1.25rem;
+  max-width: 860px;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.body {
+  max-width: var(--max);
+  margin-inline: auto;
+  padding: 0 var(--gutter) 4rem;
+}
+.body > * { max-width: var(--body-max); }
+.body > .wide { max-width: none; }
+.body h2 {
+  margin-top: 3.5rem;
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.body h2:first-child { margin-top: 1rem; }
+.body p { font-size: 1.05rem; }
+.body p + p { margin-top: 1.25rem; }
+.body p a, .body li a {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.clip { margin: 1.5rem 0 0; }
+.clip video {
+  width: 100%;
+  border-radius: 10px;
+  background: #000;
+}
+.clip figcaption, .caption {
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  opacity: 0.7;
+}
+.clip figcaption strong { font-weight: 600; }
+.clip + p, .clip-grid + p { margin-top: 1.5rem; }
+
+.clip + .clip { margin-top: 2.5rem; }
+
+.clip-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 3vw, 2rem);
+}
+@media (max-width: 760px) {
+  .clip-grid { grid-template-columns: 1fr; }
+}
+
+.folds { margin-top: 3.5rem; border-top: 1px solid var(--rule); }
+.fold { border-bottom: 1px solid var(--rule); }
+.fold summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 0;
+  cursor: pointer;
+  list-style: none;
+}
+.fold summary::-webkit-details-marker { display: none; }
+.fold summary h2 { margin: 0; }
+.fold summary::after {
+  content: "+";
+  font-size: 1.6rem;
+  font-weight: 300;
+  line-height: 1;
+  color: var(--muted);
+}
+.fold[open] summary::after { content: "\2212"; }
+.fold-body { padding-bottom: 1.75rem; }
+.fold-body > :first-child { margin-top: 0; }
+
+.clip-grid--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem 0.75rem;
+  margin-top: 1.5rem;
+  max-width: 44rem;
+}
+.clip-grid .clip { margin: 0; }
+@media (max-width: 560px) {
+  .clip-grid--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.tests {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 3vw, 2rem);
+  max-width: 44rem;
+  margin-top: 1.5rem;
+}
+.tests .clip { margin: 0; }
+
+.diagram {
+  margin: 0;
+  padding: clamp(0.75rem, 2vw, 1.5rem);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #000;
+}
+.diagram img { width: 100%; }
+
+.table-wrap { margin-top: 1.5rem; overflow-x: auto; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+th, td {
+  padding: 0.7rem 1rem 0.7rem 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+td:first-child { width: 34%; font-weight: 600; white-space: nowrap; }
+@media (max-width: 600px) {
+  td:first-child { white-space: normal; }
+}
+
+ol, ul { margin: 1rem 0 0; padding-left: 1.4rem; font-size: 1.05rem; }
+li + li { margin-top: 0.6rem; }
+ol + p, ul + p, .table-wrap + p, pre + p { margin-top: 1.25rem; }
+
+code {
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  background: var(--bg-alt);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88em;
+}
+pre {
+  margin: 1rem 0 0;
+  padding: 1rem 1.25rem;
+  border-radius: 10px;
+  background: var(--bg-alt);
+  overflow-x: auto;
+}
+pre code { padding: 0; background: none; font-size: 0.88rem; line-height: 1.6; }
+
+.site-footer {
+  max-width: var(--max);
+  margin-inline: auto;
+  padding: 2.5rem var(--gutter);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  justify-content: flex-end;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+</style>
+</head>
+<body>
+
+<main>
+  <section class="hero">
+    <p class="eyebrow">Technical documentation</p>
+    <h1>Gesture Tracking Light / Magic Light</h1>
+    <p class="subtitle">An interactive system that turns held gestures, spoken phrases and the distance between two hands into responsive theatrical lighting commands.</p>
+    <p class="hero-caption">This program is developed for <em>How to Make the Air Obey</em>, a residency project by Liz Magic Laser and Ruth Estévez at Barnard's Movement Lab.</p>
+  </section>
+
+  <section class="body">
+    <h2>Demos</h2>
+    <figure class="clip wide">
+      <video controls muted loop playsinline preload="none" poster="media/hands-apart.jpg" width="1600" height="882" aria-label="Hands apart demo">
+        <source src="media/hands-apart.mp4" type="video/mp4">
+      </video>
+      <figcaption><strong>Hands apart.</strong> The distance between two hands sets how many of five light steps are on.</figcaption>
+    </figure>
+    <figure class="clip wide">
+      <video controls muted loop playsinline preload="none" poster="media/gestures.jpg" width="1600" height="882" aria-label="Gesture recognition demo">
+        <source src="media/gestures.mp4" type="video/mp4">
+      </video>
+      <figcaption><strong>Gestures.</strong> Fire gesture, open palm, fist and ankh each call a look.</figcaption>
+    </figure>
+    <p>Demoed in the lab with Liz Magic Laser, Ruth Estévez, Cori Kresge, Carisa Bledsoe, Sheyda Azar and Rachel Griesinger.</p>
+
+    <h2>In-lab tests</h2>
+    <div class="tests">
+      <figure class="clip">
+        <video controls muted loop playsinline preload="none" poster="media/in-lab-test-1.jpg" width="720" height="1280" aria-label="First in-lab test">
+          <source src="media/in-lab-test-1.mp4" type="video/mp4">
+        </video>
+        <figcaption><strong>Test 1.</strong> The first in-lab test of Gesture Tracking Light: a simple mapping where an open palm turns the light on and a closed fist turns it off.</figcaption>
+      </figure>
+      <figure class="clip">
+        <video controls muted loop playsinline preload="none" poster="media/in-lab-test-2.jpg" width="720" height="1280" aria-label="Second in-lab test">
+          <source src="media/in-lab-test-2.mp4" type="video/mp4">
+        </video>
+        <figcaption><strong>Test 2.</strong> Testing the different responses to a fist and an open palm, and debugging gesture recognition in low lighting.</figcaption>
+      </figure>
+    </div>
+
+    <h2>Try it without a lighting console</h2>
+    <figure class="clip">
+      <video controls muted loop playsinline preload="none" poster="media/rehearsal.jpg" width="1600" height="954" aria-label="Rehearsal mode screen recording">
+        <source src="media/rehearsal.mp4" type="video/mp4">
+      </video>
+      <figcaption>Rehearsal mode runs on any laptop with a camera and shows the lights in a 3D stage preview. Nothing is sent to a console.</figcaption>
+    </figure>
+    <ol>
+      <li>Install 64-bit <a href="https://www.python.org/downloads/release/python-31210/">Python 3.12</a>.</li>
+      <li>Download <a href="https://github.com/luluwangyy/gesture-tracking-light">this repository</a> and extract it.</li>
+      <li>Double-click <strong>Set up Gesture Tracking Light.bat</strong> (Windows) or <strong>Set up Gesture Tracking Light.command</strong> (macOS). Stay online; it installs the speech packages and starts the program.</li>
+      <li>Open <code>http://127.0.0.1:8765/#session</code> in Chrome or Edge and choose <strong>Start rehearsal</strong>.</li>
+      <li>On the <strong>Cue sheet</strong> tab, load <em>How to Make the Air Obey</em>, then choose <strong>Use these looks</strong>.</li>
+    </ol>
+    <p>After the first setup, use <strong>Start Gesture Tracking Light</strong>.</p>
+
+    <h2>System architecture</h2>
+    <figure class="diagram wide">
+      <a href="diagram/system-diagram.png"><img src="diagram/system-diagram.png" loading="lazy" decoding="async" alt="System diagram"></a>
+    </figure>
+    <p class="caption"><a href="diagram/system-diagram.pdf">Diagram as PDF</a></p>
+    <p style="margin-top:1.5rem">The browser page tracks held gestures and the distance between two hands with MediaPipe, and captures microphone audio. A Python bridge on the same laptop recognizes speech offline with Vosk. A held gesture or a spoken phrase calls a look, and hand spacing sets how many of five light steps are on. A safety layer can pause the output. The bridge sends each change as an OSC command over TCP to ETC Eos, which drives the Movement Lab's 18 lights.</p>
+
+    <div class="folds">
+    <details class="fold">
+      <summary><h2>What triggers what</h2></summary>
+      <div class="fold-body">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Input</th><th>Look</th></tr></thead>
+        <tbody>
+          <tr><td>Open palm</td><td>The performer turns red; one blue pool opens behind them</td></tr>
+          <tr><td>Fist</td><td>Everything goes out; the performer light dims</td></tr>
+          <tr><td>Fire gesture</td><td>The far end of the room burns red and cools to gold</td></tr>
+          <tr><td>Ankh pose</td><td>One bright column behind the performer</td></tr>
+          <tr><td>"Let there be light"</td><td>The whole depth of the room switches to daylight</td></tr>
+          <tr><td>"Abracadabra"</td><td>A zigzag of silver pools into the distance</td></tr>
+          <tr><td>"They shall not pass"</td><td>A hard red line behind the performer</td></tr>
+          <tr><td>"At my command"</td><td>A single file of cold columns</td></tr>
+          <tr><td>"Stand down"</td><td>One low amber pool is left</td></tr>
+          <tr><td>Two hands, moving apart</td><td>Five steps of light fill from the back wall toward the performer</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Channels, levels and colors for each look are in <a href="https://github.com/luluwangyy/gesture-tracking-light/blob/main/docs/movement-lab-channel-looks.md">docs/movement-lab-channel-looks.md</a>.</p>
+
+      </div>
+    </details>
+    <details class="fold">
+      <summary><h2>Run it with ETC Eos</h2></summary>
+      <div class="fold-body">
+    <ol>
+      <li>Connect the laptop to the console's network and open the show on the desk. Enable OSC receive and transmit over TCP port 3032, OSC 1.0 packet length.</li>
+      <li>On the <strong>Console</strong> tab, enter the console's IP address and choose <strong>Test connection</strong>.</li>
+      <li>On the <strong>Session</strong> tab, choose <strong>Start console session</strong> and confirm the console and show.</li>
+      <li>Run or skip the look checks, then choose <strong>Go live</strong>.</li>
+    </ol>
+    <p><strong>Esc</strong> or <strong>Pause output</strong> stops automatic output at any time. Keep the page visible; hiding it pauses output. If the console link drops, the program reconnects and waits for you to choose <strong>Go live</strong> again.</p>
+
+      </div>
+    </details>
+    <details class="fold">
+      <summary><h2>Adapting it to another show</h2></summary>
+      <div class="fold-body">
+    <p>Each artist can choose the movements and phrases that belong in their piece, map them to lighting actions, and rehearse those mappings before running them on the console.</p>
+    <ul>
+      <li><strong>Cue sheet</strong> assigns each gesture or phrase to an existing Eos cue, one channel, or a look of several channels.</li>
+      <li><strong>Performer stands under light</strong> moves every look with the performer.</li>
+      <li>The looks are composed in <code>bridge/stage_looks.py</code>; the rig layout is in <code>web/assets/movement-lab-fixtures.json</code>.</li>
+    </ul>
+    <p>For several operators sharing one bridge computer, see <a href="https://github.com/luluwangyy/gesture-tracking-light/blob/main/docs/shared-live-control.md">shared live control</a>.</p>
+
+      </div>
+    </details>
+    </div>
+
+    <h2>Earlier lighting experiments</h2>
+    <p>Earlier experiments on the Barnard Movement Lab’s ETC Eos console, the same console this program controls.</p>
+    <div class="clip-grid clip-grid--3">
+      <figure class="clip">
+        <video muted loop playsinline autoplay preload="metadata" poster="media/experiments/09-light-path.jpg" width="720" height="1280"><source src="media/experiments/09-light-path.mp4" type="video/mp4"></video>
+        <figcaption>Programming a light path on the console</figcaption>
+      </figure>
+      <figure class="clip">
+        <video muted loop playsinline autoplay preload="metadata" poster="media/experiments/04-cool-pools.jpg" width="720" height="1280"><source src="media/experiments/04-cool-pools.mp4" type="video/mp4"></video>
+        <figcaption>Cool pools</figcaption>
+      </figure>
+      <figure class="clip">
+        <video muted loop playsinline autoplay preload="metadata" poster="media/experiments/12-white-focus.jpg" width="720" height="1280"><source src="media/experiments/12-white-focus.mp4" type="video/mp4"></video>
+        <figcaption>White focus</figcaption>
+      </figure>
+      <figure class="clip">
+        <video muted loop playsinline autoplay preload="metadata" poster="media/experiments/13-red-pool-field.jpg" width="720" height="1280"><source src="media/experiments/13-red-pool-field.mp4" type="video/mp4"></video>
+        <figcaption>Red pools</figcaption>
+      </figure>
+      <figure class="clip">
+        <video muted loop playsinline autoplay preload="metadata" poster="media/experiments/14-cool-pool-field.jpg" width="720" height="1280"><source src="media/experiments/14-cool-pool-field.mp4" type="video/mp4"></video>
+        <figcaption>Cool pool field</figcaption>
+      </figure>
+      <figure class="clip">
+        <video muted loop playsinline autoplay preload="metadata" poster="media/experiments/15-red-room-field.jpg" width="720" height="1280"><source src="media/experiments/15-red-room-field.mp4" type="video/mp4"></video>
+        <figcaption>Red room</figcaption>
+      </figure>
+    </div>
+
+    <h2>Credits</h2>
+    <p><em>How to Make the Air Obey</em> is a project by Liz Magic Laser and Ruth Estévez at the Barnard Movement Lab. Interactive lighting system and lighting design is developed by Lulu Yueyi Wang.</p>
+    <p>Camera models come from MediaPipe and speech models from Vosk; their sources and licenses are listed in <code>web/assets/</code> and the <code>speech-model.json</code> files.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <a href="https://github.com/luluwangyy/gesture-tracking-light">GitHub</a>
+</footer>
+
+</body>
+</html>
